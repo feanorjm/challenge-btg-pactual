@@ -1,4 +1,4 @@
-# Challenge TCIT — Posts
+# Challenge BTG PACTUAL — Posts
 
 Aplicación de administración de posts: **React + Redux** en el frontend y una **API JSON con FastAPI** sobre **PostgreSQL**. Todo corre en Docker.
 
