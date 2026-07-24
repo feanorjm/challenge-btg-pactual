@@ -1,0 +1,362 @@
+/* ==========================================================================
+   Challenge TCIT — estilos
+   Se respeta la estructura de la propuesta visual del enunciado
+   (filtro + buscar / tabla / formulario) con retoques sutiles: acento
+   turquesa de la marca, bordes redondeados, sombras suaves y estados claros.
+   ========================================================================== */
+
+:root {
+  --teal: #4fb8b3;
+  --teal-dark: #3d9c98;
+  --teal-soft: #e8f6f5;
+
+  --ink: #1f2937;
+  --ink-soft: #6b7280;
+
+  --line: #d7dbe0;
+  --line-strong: #b9c0c8;
+
+  --surface: #ffffff;
+  --surface-alt: #f5f7f8;
+  --canvas: #eef1f3;
+
+  --danger: #c0392b;
+  --danger-soft: #fdecea;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 8px 24px rgb(16 24 40 / 8%);
+
+  --font: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Solo para lectores de pantalla: las etiquetas de los campos que en el
+   diseno original aparecen unicamente como placeholder. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------- layout -- */
+
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 860px;
+  padding: 28px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card__header {
+  margin-bottom: 22px;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.card__title::after {
+  content: '';
+  display: block;
+  width: 38px;
+  height: 3px;
+  margin-top: 8px;
+  background-color: var(--teal);
+  border-radius: 2px;
+}
+
+.card__subtitle {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------- campos -- */
+
+.field {
+  padding: 9px 12px;
+  min-width: 0;
+  color: var(--ink);
+  font: inherit;
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field::placeholder {
+  color: var(--ink-soft);
+}
+
+.field:hover {
+  border-color: #9aa4ae;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgb(79 184 179 / 22%);
+}
+
+/* -------------------------------------------------------------- botones -- */
+
+.button {
+  padding: 9px 20px;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--teal-dark);
+  outline-offset: 2px;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button--primary {
+  color: #fff;
+  background-color: var(--teal);
+}
+
+.button--primary:hover:not(:disabled) {
+  background-color: var(--teal-dark);
+}
+
+.button--secondary {
+  color: var(--ink);
+  background-color: var(--surface);
+  border-color: var(--line-strong);
+}
+
+.button--secondary:hover:not(:disabled) {
+  color: var(--teal-dark);
+  background-color: var(--teal-soft);
+  border-color: var(--teal);
+}
+
+/* --------------------------------------------------------------- filtro -- */
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.filter-bar__input {
+  flex: 0 1 320px;
+}
+
+.filter-bar .button {
+  margin-left: auto; /* "Buscar" alineado a la derecha, como en el diseno */
+}
+
+/* ---------------------------------------------------------------- tabla -- */
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.posts-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+.posts-table th,
+.posts-table td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.posts-table thead th {
+  color: var(--ink);
+  font-weight: 600;
+  background-color: var(--surface-alt);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.posts-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Zebra, tal como aparece en la propuesta visual. */
+.posts-table tbody tr:nth-child(even) {
+  background-color: #fafbfc;
+}
+
+.posts-table tbody tr:hover {
+  background-color: var(--teal-soft);
+}
+
+.posts-table tbody tr.is-deleting {
+  opacity: 0.5;
+}
+
+.posts-table__col-name {
+  width: 22%;
+}
+
+.posts-table__col-action {
+  width: 15%;
+}
+
+.posts-table__name {
+  font-weight: 500;
+}
+
+.posts-table__empty {
+  padding: 30px 14px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.link-danger {
+  padding: 0;
+  color: var(--danger);
+  font: inherit;
+  background: none;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.link-danger:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.link-danger:focus-visible {
+  outline: 2px solid var(--danger);
+  outline-offset: 2px;
+}
+
+.link-danger:disabled {
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+/* ----------------------------------------------------------- formulario -- */
+
+.post-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.post-form__name {
+  flex: 0 1 180px;
+}
+
+.post-form__description {
+  flex: 1 1 auto;
+}
+
+.post-form .button {
+  margin-left: auto;
+}
+
+/* ---------------------------------------------------------------- aviso -- */
+
+.alert {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  color: #8a2c20;
+  font-size: 14px;
+  background-color: var(--danger-soft);
+  border: 1px solid #f5c6c0;
+  border-radius: var(--radius-sm);
+}
+
+.alert__close {
+  padding: 0 4px;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* -------------------------------------------------------------- responsive */
+
+@media (max-width: 620px) {
+  .page {
+    padding: 20px 12px;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+
+  .filter-bar,
+  .post-form {
+    flex-wrap: wrap;
+  }
+
+  .filter-bar__input,
+  .post-form__name,
+  .post-form__description {
+    flex: 1 1 100%;
+  }
+
+  .filter-bar .button,
+  .post-form .button {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+}
