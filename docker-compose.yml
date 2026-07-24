@@ -1,0 +1,53 @@
+services:
+  # ---------------------------------------------------------------- base de datos
+  db:
+    image: postgres:15-alpine
+    container_name: btg-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-btg_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-btg_password}
+      POSTGRES_DB: ${POSTGRES_DB:-btg-challenger}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Los .sql se ejecutan en orden alfabetico, una sola vez: cuando el
+      # volumen esta vacio. Para reejecutarlos: docker compose down -v
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-btg_user} -d ${POSTGRES_DB:-btg-challenger}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------------ api
+  api:
+    build:
+      context: ./backend
+    container_name: btg-api
+    environment:
+      # Dentro de la red de compose el host de la BD es `db`, no `localhost`.
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-btg_user}:${POSTGRES_PASSWORD:-btg_password}@db:5432/${POSTGRES_DB:-btg-challenger}
+      CORS_ORIGINS: http://localhost:${WEB_PORT:-3000},http://localhost:5173
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------------ web
+  web:
+    build:
+      context: ./frontend
+    container_name: btg-web
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    name: btg_postgres_data
